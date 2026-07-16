@@ -1,0 +1,38 @@
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    environment:
+      - ARTIFACTS_DIR=/app/artifacts
+      - PORT=8000
+      - CUDA_VISIBLE_DEVICES=-1
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  trainer:
+    profiles:
+      - train
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    volumes:
+      - ./artifacts:/app/artifacts
+    environment:
+      - ARTIFACTS_DIR=/app/artifacts
+      - N_TRIALS=${N_TRIALS:-10}
+      - CUDA_VISIBLE_DEVICES=-1

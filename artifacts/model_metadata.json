@@ -1,0 +1,57 @@
+{
+  "champion_name": "RandomForest",
+  "champion_cv_auc": 0.6913,
+  "champion_params": {
+    "n_estimators": 550,
+    "max_depth": 14,
+    "min_samples_split": 15,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt"
+  },
+  "all_models": {
+    "RandomForest": {
+      "cv_auc": 0.6913,
+      "best_params": {
+        "n_estimators": 550,
+        "max_depth": 14,
+        "min_samples_split": 15,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      "n_trials": 2,
+      "elapsed_sec": 11.9
+    },
+    "XGBoost": {
+      "cv_auc": 0.65059,
+      "best_params": {
+        "n_estimators": 300,
+        "max_depth": 12,
+        "learning_rate": 0.06504856968981275,
+        "subsample": 0.7993292420985183,
+        "colsample_bytree": 0.5780093202212182,
+        "gamma": 0.7799726016810132,
+        "reg_alpha": 3.3323645788192616e-08,
+        "reg_lambda": 0.6245760287469893,
+        "min_child_weight": 7
+      },
+      "n_trials": 2,
+      "elapsed_sec": 3.4
+    },
+    "LightGBM": {
+      "cv_auc": 0.65932,
+      "best_params": {
+        "n_estimators": 300,
+        "max_depth": 12,
+        "num_leaves": 115,
+        "learning_rate": 0.030405325392865647,
+        "subsample": 0.5780093202212182,
+        "colsample_bytree": 0.5779972601681014,
+        "reg_alpha": 3.3323645788192616e-08,
+        "reg_lambda": 0.6245760287469893,
+        "min_child_samples": 32
+      },
+      "n_trials": 2,
+      "elapsed_sec": 32.2
+    }
+  }
+}

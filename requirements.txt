@@ -1,0 +1,34 @@
+# ============================================================
+# Water Potability Classifier — Python Dependencies
+# ============================================================
+
+# ── Data & numerics ─────────────────────────────────────────
+pandas>=2.1,<3
+numpy>=1.26,<3
+scipy>=1.11,<2
+
+# ── Machine learning core ────────────────────────────────────
+scikit-learn>=1.4,<2          # KNNImputer, RobustScaler, pipelines
+
+# ── Gradient-boosting ensembles ──────────────────────────────
+xgboost>=2.0,<3               # XGBoost champion candidate
+lightgbm>=4.1,<5              # LightGBM champion candidate
+
+# ── Hyperparameter optimisation ──────────────────────────────
+optuna>=3.5,<4                # Bayesian / TPE search framework
+
+# ── Explainability ───────────────────────────────────────────
+shap>=0.45,<1                 # SHAP values & summary plots
+
+# ── Model persistence ────────────────────────────────────────
+joblib>=1.3,<2
+
+# ── API backend ──────────────────────────────────────────────
+fastapi>=0.111,<1
+uvicorn[standard]>=0.29,<1
+python-multipart>=0.0.9
+pydantic>=2.6,<3
+
+# ── Visualisation (training only) ────────────────────────────
+matplotlib>=3.8,<4
+seaborn>=0.13,<1
